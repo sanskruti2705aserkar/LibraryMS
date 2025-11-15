@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Profile — {{ user.name }}</h2>
+<p>Email: {{ user.email }}</p>
+<p>Bio: {{ user.bio }}</p>
+
+<h3>Update</h3>
+<form action="{{ url_for('user.profile_update') }}" method="post">
+  <label>Name: <input name="name" value="{{ user.name }}"></label><br>
+  <label>Email: <input name="email" value="{{ user.email }}"></label><br>
+  <label>Password (leave blank to keep): <input name="password" type="password"></label><br>
+  <label>Bio: <textarea name="bio">{{ user.bio }}</textarea></label><br>
+  <button>Update</button>
+</form>
+
+<h3>Your Reserved Books</h3>
+<ul>
+  {% if reserved %}
+    {% for b in reserved %}
+      <li>{{ b.title }} — <form action="{{ url_for('book.return_book', book_id=b.id) }}" method="post" style="display:inline"><button>Return</button></form></li>
+    {% endfor %}
+  {% else %}
+    <li>No reserved books</li>
+  {% endif %}
+</ul>
+{% endblock %}

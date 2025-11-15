@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Welcome {% if user %}{{ user.name }}{% else %}Guest{% endif %}</h2>
+<p>Latest books:</p>
+<ul>
+  {% for b in books[:5] %}
+    <li><a href="{{ url_for('book.book_view', book_id=b.id) }}">{{ b.title }}</a> — {{ b.author }} (Available: {{ b.available }})</li>
+  {% endfor %}
+</ul>
+{% endblock %}

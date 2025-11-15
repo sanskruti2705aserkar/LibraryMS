@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Books {% if search %}— results for "{{ keyword }}"{% endif %}</h2>
+
+<form action="{{ url_for('book.search') }}" method="get">
+  <input type="text" name="keyword" placeholder="Search title or author">
+  <button>Search</button>
+</form>
+
+<ul>
+  {% for b in books %}
+    <li>
+      <a href="{{ url_for('book.book_view', book_id=b.id) }}">{{ b.title }}</a> — {{ b.author }} |
+      Available: {{ b.available }}
+      {% if session.get('user_id') and b.id in user_books %}
+        <strong> (Reserved)</strong>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

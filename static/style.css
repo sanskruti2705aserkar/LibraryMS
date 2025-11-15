@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+header a { margin-right: 10px; }
+.error { color: red; }
+.flash { background: #efe; padding: 8px; border: 1px solid #cfc; }
+form { margin: 10px 0; }
+button { padding: 6px 10px; margin-left: 4px; }

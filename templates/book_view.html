@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block content %}
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+{% if book %}
+  <h2>{{ book.title }}</h2>
+  <p>Author: {{ book.author }}</p>
+  <p>Description: {{ book.description }}</p>
+  <p>Available: {{ book.available }}</p>
+
+  {% if session.get('user_id') %}
+    {% if book.id in user_books %}
+      <form action="{{ url_for('book.return_book', book_id=book.id) }}" method="post">
+        <button>Return book</button>
+      </form>
+    {% elif book.available>0 %}
+      <form action="{{ url_for('book.reserve', book_id=book.id) }}" method="post">
+        <button>Reserve book</button>
+      </form>
+    {% else %}
+      <div>Not available</div>
+    {% endif %}
+  {% else %}
+    <div><a href="{{ url_for('user.signin') }}">Sign in</a> to reserve</div>
+  {% endif %}
+{% endif %}
+{% endblock %}
